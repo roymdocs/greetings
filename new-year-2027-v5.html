@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: radial-gradient(circle at 50% 28%, #101624 0%, #06080f 65%, #030408 100%);
+      --border: rgba(218, 178, 86, 0.38);
+      --border-inner: rgba(218, 178, 86, 0.18);
+      --gold-solid: #e3be68;
+      --gold-dark: #9e6b14;
+      --pine-color: #142822;
+      --pine-highlight: #214037;
+      --bauble-accent: #18345e;
+      --title-grad: linear-gradient(
+        115deg,
+        #b8861e 0%,
+        #f2cf6c 24%,
+        #fff4cf 48%,
+        #dfa836 70%,
+        #fbe397 88%,
+        #b8861e 100%
+      );
+      --year-grad: linear-gradient(
+        110deg,
+        #9e6b14 0%,
+        #e5b84b 20%,
+        #fff6d6 45%,
+        #d49b27 68%,
+        #f8dc81 86%,
+        #9e6b14 100%
+      );
+      --year-glow: rgba(235, 190, 88, 0.34);
+      --body-grad: linear-gradient(180deg, #fff8e6 0%, #e6d1a3 100%);
+      --sub-color: rgba(242, 224, 184, 0.78);
+      --num-grad: linear-gradient(180deg, #fff7df 0%, #dfb354 100%);
+      --label-color: rgba(226, 204, 158, 0.65);
+      --hint-color: rgba(235, 218, 182, 0.56);
+      --fairy-glow: #ffe8a3;
+      --clock-face: rgba(8, 12, 22, 0.55);
+    }
+
+    body[data-theme="dawn"] {
+      --bg: linear-gradient(180deg, #cfe0f5 0%, #f4dcc8 65%, #f7d0bd 100%);
+      --border: rgba(122, 74, 58, 0.3);
+      --border-inner: rgba(122, 74, 58, 0.14);
+      --gold-solid: #9c563d;
+      --gold-dark: #6b3122;
+      --pine-color: #3f5c52;
+      --pine-highlight: #58786b;
+      --bauble-accent: #7a5c8a;
+      --title-grad: linear-gradient(115deg, #6e3526 0%, #b86042 35%, #d98d66 55%, #8c4430 85%, #6e3526 100%);
+      --year-grad: linear-gradient(110deg, #6b3122 0%, #b55b3e 28%, #e39e74 52%, #994630 78%, #6b3122 100%);
+      --year-glow: rgba(181, 91, 62, 0.22);
+      --body-grad: linear-gradient(180deg, #3c2c38 0%, #63444f 100%);
+      --sub-color: rgba(66, 46, 56, 0.76);
+      --num-grad: linear-gradient(180deg, #3c2c38 0%, #9c563d 100%);
+      --label-color: rgba(66, 46, 56, 0.6);
+      --hint-color: rgba(66, 46, 56, 0.54);
+      --fairy-glow: #fff2cc;
+      --clock-face: rgba(255, 240, 230, 0.4);
+    }
+
+    body[data-theme="navy"] {
+      --bg: radial-gradient(circle at 50% 25%, #122854 0%, #07142e 68%, #040b1c 100%);
+      --border: rgba(226, 190, 102, 0.4);
+      --border-inner: rgba(226, 190, 102, 0.18);
+      --gold-solid: #e8c468;
+      --gold-dark: #a67822;
+      --pine-color: #0e2d45;
+      --pine-highlight: #1a4463;
+      --bauble-accent: #183d78;
+      --title-grad: linear-gradient(115deg, #c2912b 0%, #f5d87e 26%, #fff6d9 50%, #e0b248 76%, #c2912b 100%);
+      --year-grad: linear-gradient(110deg, #b8841c 0%, #f2cf6c 24%, #fff7da 48%, #d9a12b 72%, #f8df8c 90%, #b8841c 100%);
+      --year-glow: rgba(242, 207, 108, 0.36);
+      --body-grad: linear-gradient(180deg, #fff9ea 0%, #e8d39f 100%);
+      --sub-color: rgba(224, 232, 248, 0.78);
+      --num-grad: linear-gradient(180deg, #fff8e3 0%, #e0b85c 100%);
+      --label-color: rgba(202, 214, 238, 0.64);
+      --hint-color: rgba(224, 232, 248, 0.56);
+      --fairy-glow: #fff0b8;
+      --clock-face: rgba(7, 20, 46, 0.55);
+    }
+
+    body[data-theme="rose"] {
+      --bg: linear-gradient(180deg, #fde8ef 0%, #f9d8e4 60%, #f5cbd9 100%);
+      --border: rgba(158, 72, 102, 0.3);
+      --border-inner: rgba(158, 72, 102, 0.14);
+      --gold-solid: #9e3d5f;
+      --gold-dark: #5e1d36;
+      --pine-color: #6b3b4e;
+      --pine-highlight: #874e64;
+      --bauble-accent: #c46888;
+      --title-grad: linear-gradient(115deg, #5e1d36 0%, #a84266 35%, #d67a98 55%, #822c4a 85%, #5e1d36 100%);
+      --year-grad: linear-gradient(110deg, #591b33 0%, #a33e62 28%, #d9829f 52%, #7d2947 78%, #591b33 100%);
+      --year-glow: rgba(163, 62, 98, 0.22);
+      --body-grad: linear-gradient(180deg, #4a2033 0%, #733450 100%);
+      --sub-color: rgba(74, 32, 51, 0.76);
+      --num-grad: linear-gradient(180deg, #4a2033 0%, #9e3d5f 100%);
+      --label-color: rgba(74, 32, 51, 0.6);
+      --hint-color: rgba(74, 32, 51, 0.54);
+      --fairy-glow: #fff5f8;
+      --clock-face: rgba(253, 232, 239, 0.5);
+    }
+
+    body[data-theme="emerald"] {
+      --bg: radial-gradient(circle at 50% 25%, #0e4a3d 0%, #062922 72%, #031a15 100%);
+      --border: rgba(224, 188, 96, 0.38);
+      --border-inner: rgba(224, 188, 96, 0.16);
+      --gold-solid: #e3be62;
+      --gold-dark: #9c7420;
+      --pine-color: #09382d;
+      --pine-highlight: #135445;
+      --bauble-accent: #145e4c;
+      --title-grad: linear-gradient(115deg, #b88822 0%, #f5d87e 28%, #fff7db 50%, #d9a83c 76%, #b88822 100%);
+      --year-grad: linear-gradient(110deg, #a87b1a 0%, #f0cd68 24%, #fff8dc 48%, #d4a12e 74%, #f7df8a 90%, #a87b1a 100%);
+      --year-glow: rgba(227, 190, 98, 0.3);
+      --body-grad: linear-gradient(180deg, #f3faf6 0%, #d9e6c9 100%);
+      --sub-color: rgba(214, 236, 226, 0.78);
+      --num-grad: linear-gradient(180deg, #fff8e1 0%, #dfb85c 100%);
+      --label-color: rgba(196, 224, 212, 0.64);
+      --hint-color: rgba(214, 236, 226, 0.56);
+      --fairy-glow: #fff2c2;
+      --clock-face: rgba(5, 36, 29, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: var(--bg);
+      transition: background 0.5s ease;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Double gilded frame */
+    .frame {
+      position: fixed;
+      inset: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 20px 18px;
+      z-index: 3;
+      overflow: hidden;
+      transition: border-color 0.5s ease;
+    }
+
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid var(--border-inner);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Decorative corner layers */
+    .deco {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .deco-tl {
+      top: -6px;
+      left: -6px;
+      width: min(160px, 40vw);
+      height: auto;
+      opacity: 0.9;
+    }
+
+    .deco-tr {
+      top: 4px;
+      right: 4px;
+      width: 44px;
+      height: 44px;
+      color: var(--gold-solid);
+      opacity: 0.7;
+    }
+
+    .deco-bl {
+      bottom: -10px;
+      left: -10px;
+      width: min(105px, 27vw);
+      height: auto;
+      opacity: 0.72;
+    }
+
+    .deco-clock {
+      bottom: 12px;
+      right: 12px;
+      width: min(76px, 20vw);
+      height: min(76px, 20vw);
+      opacity: 0.72;
+    }
+
+    /* Glowing fairy light pulse */
+    .fairy-bulb {
+      animation: twinkleBulb 2.8s ease-in-out infinite alternate;
+    }
+    .fairy-bulb:nth-child(2n) { animation-delay: 0.7s; animation-duration: 3.3s; }
+    .fairy-bulb:nth-child(3n) { animation-delay: 1.4s; animation-duration: 2.4s; }
+
+    @keyframes twinkleBulb {
+      0% { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 340px;
+      width: 100%;
+      margin: auto 0;
+      padding-bottom: 18px;
+    }
+
+    .ornament {
+      width: 190px;
+      height: 22px;
+      margin: 0 auto;
+      display: block;
+      color: var(--gold-solid);
+      opacity: 0.92;
+    }
+
+    .ornament.bottom {
+      width: 220px;
+      height: 26px;
+      margin: 6px auto 14px;
+    }
+
+    .headline {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.2rem, 13vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.05;
+      margin: 18px 0 14px;
+      padding: 4px 8px;
+      background: var(--title-grad);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 14px var(--year-glow));
+      animation: shimmer 7s linear infinite;
+    }
+
+    .year {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: clamp(3.3rem, 14.5vw, 4.7rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.08;
+      margin-top: 2px;
+      background: var(--year-grad);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 20px var(--year-glow));
+      animation: shimmer 6s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .message-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      padding: 0 4px;
+    }
+
+    .side-star {
+      color: var(--gold-solid);
+      font-size: 0.85rem;
+      opacity: 0.8;
+      flex-shrink: 0;
+    }
+
+    .message {
+      font-size: clamp(1.14rem, 4.2vw, 1.32rem);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.46;
+      background: var(--body-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .countdown-title {
+      font-size: clamp(1rem, 3.6vw, 1.14rem);
+      font-style: italic;
+      color: var(--sub-color);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      align-items: baseline;
+    }
+
+    .time-block .num {
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.32rem, 4.8vw, 1.68rem);
+      font-weight: 600;
+      background: var(--num-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .time-block .lbl {
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: var(--label-color);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .bottom-bar {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 4;
+      margin-bottom: 2px;
+    }
+
+    .themes {
+      display: flex;
+      gap: 10px;
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .swatch:hover,
+    .swatch.active {
+      transform: scale(1.2);
+      box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.28), 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .swatch[data-set="black"] { background: #070910; }
+    .swatch[data-set="dawn"] { background: linear-gradient(135deg, #b8d3f2, #f7d0bd); }
+    .swatch[data-set="navy"] { background: #0b1f44; }
+    .swatch[data-set="rose"] { background: #f8d4e2; }
+    .swatch[data-set="emerald"] { background: #0a4236; }
+
+    .hint {
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--hint-color);
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body data-theme="navy">
+  <canvas id="fw"></canvas>
+
+  <main class="frame" id="stage">
+    <!-- Top-left corner: Pine sprigs, gold ribbon, ornaments & fairy lights -->
+    <svg class="deco deco-tl" viewBox="0 0 200 180" fill="none">
+      <defs>
+        <radialGradient id="goldBauble" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fff4c4" />
+          <stop offset="45%" stop-color="#e5b84b" />
+          <stop offset="100%" stop-color="#8c5c12" />
+        </radialGradient>
+        <radialGradient id="accentBauble" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#6fa3e8" />
+          <stop offset="50%" stop-color="var(--bauble-accent)" />
+          <stop offset="100%" stop-color="#071226" />
+        </radialGradient>
+        <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fff2c2" />
+          <stop offset="50%" stop-color="#e3b74f" />
+          <stop offset="100%" stop-color="#9e6d18" />
+        </linearGradient>
+        <filter id="glowLight" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="3.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Pine sprigs -->
+      <path d="M-10 30 Q40 20 95 4 Q65 25 20 48 Z" fill="var(--pine-color)" />
+      <path d="M-10 70 Q35 45 78 28 Q50 56 12 88 Z" fill="var(--pine-highlight)" opacity="0.85" />
+      <path d="M10 -10 Q38 40 52 92 Q25 58 -8 18 Z" fill="var(--pine-color)" />
+
+      <!-- Swirling gold ribbon -->
+      <path d="M-8 145 C18 118, 42 108, 36 74 C30 42, 68 20, 128 16" stroke="url(#ribbonGrad)" stroke-width="5" stroke-linecap="round" opacity="0.8" />
+      <path d="M18 -6 C42 22, 82 28, 122 8" stroke="url(#ribbonGrad)" stroke-width="3" stroke-linecap="round" opacity="0.65" />
+
+      <!-- Ornaments -->
+      <line x1="48" y1="0" x2="48" y2="34" stroke="var(--gold-solid)" stroke-width="1" />
+      <circle cx="48" cy="54" r="21" fill="url(#goldBauble)" />
+      <rect x="44" y="31" width="8" height="4" rx="1" fill="#e5b84b" />
+
+      <line x1="22" y1="45" x2="22" y2="72" stroke="var(--gold-solid)" stroke-width="0.9" />
+      <circle cx="22" cy="87" r="15" fill="url(#accentBauble)" stroke="var(--gold-solid)" stroke-opacity="0.45" stroke-width="0.8" />
+
+      <!-- Fairy light wire & bulbs -->
+      <path d="M0 112 Q45 96 72 62 T148 14" stroke="var(--gold-solid)" stroke-opacity="0.45" stroke-width="0.8" fill="none" />
+      <circle class="fairy-bulb" cx="28" cy="100" r="2.6" fill="var(--fairy-glow)" filter="url(#glowLight)" />
+      <circle class="fairy-bulb" cx="62" cy="74" r="3" fill="var(--fairy-glow)" filter="url(#glowLight)" />
+      <circle class="fairy-bulb" cx="98" cy="40" r="2.4" fill="var(--fairy-glow)" filter="url(#glowLight)" />
+      <circle class="fairy-bulb" cx="132" cy="18" r="2.8" fill="var(--fairy-glow)" filter="url(#glowLight)" />
+    </svg>
+
+    <!-- Top-right corner filigree -->
+    <svg class="deco deco-tr" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M6 6 H42 V42" stroke-opacity="0.65" />
+      <path d="M14 14 C28 14, 34 20, 34 34" stroke-opacity="0.45" />
+      <circle cx="42" cy="6" r="2" fill="currentColor" />
+    </svg>
+
+    <!-- Bottom-left corner: Pine sprigs & fairy lights -->
+    <svg class="deco deco-bl" viewBox="0 0 180 150" fill="none">
+      <path d="M-8 158 Q25 110 72 88 Q42 128 18 162 Z" fill="var(--pine-color)" />
+      <path d="M12 162 Q65 130 124 128 Q78 146 32 165 Z" fill="var(--pine-highlight)" opacity="0.85" />
+      <path d="M0 78 Q38 112 96 138" stroke="var(--gold-solid)" stroke-opacity="0.45" stroke-width="0.8" />
+      <circle class="fairy-bulb" cx="16" cy="92" r="2.5" fill="var(--fairy-glow)" filter="url(#glowLight)" />
+      <circle class="fairy-bulb" cx="46" cy="116" r="2.8" fill="var(--fairy-glow)" filter="url(#glowLight)" />
+      <circle class="fairy-bulb" cx="80" cy="132" r="2.4" fill="var(--fairy-glow)" filter="url(#glowLight)" />
+      <circle cx="28" cy="132" r="14" fill="url(#goldBauble)" />
+    </svg>
+
+    <!-- Bottom-right corner: Ornate Roman-numeral midnight clock (live time!) -->
+    <svg class="deco deco-clock" viewBox="0 0 160 160" fill="none">
+      <circle cx="80" cy="80" r="72" fill="var(--clock-face)" stroke="var(--gold-solid)" stroke-width="2" />
+      <circle cx="80" cy="80" r="64" stroke="var(--gold-solid)" stroke-width="0.9" stroke-opacity="0.65" />
+      <circle cx="80" cy="80" r="46" stroke="var(--gold-solid)" stroke-width="0.6" stroke-opacity="0.4" />
+      <g fill="var(--gold-solid)" font-family="Cormorant Garamond, serif" font-size="11" font-weight="600" text-anchor="middle" dominant-baseline="central">
+        <text x="80" y="26">XII</text>
+        <text x="107" y="33">I</text>
+        <text x="127" y="53">II</text>
+        <text x="134" y="80">III</text>
+        <text x="127" y="107">IV</text>
+        <text x="107" y="127">V</text>
+        <text x="80" y="134">VI</text>
+        <text x="53" y="127">VII</text>
+        <text x="33" y="107">VIII</text>
+        <text x="26" y="80">IX</text>
+        <text x="33" y="53">X</text>
+        <text x="53" y="33">XI</text>
+      </g>
+      <line id="clock-hour" x1="80" y1="80" x2="80" y2="48" stroke="var(--gold-solid)" stroke-width="2.4" stroke-linecap="round" />
+      <line id="clock-min" x1="80" y1="80" x2="80" y2="34" stroke="var(--gold-solid)" stroke-width="1.6" stroke-linecap="round" />
+      <circle cx="80" cy="80" r="3.5" fill="var(--gold-solid)" />
+    </svg>
+
+    <section class="content">
+      <!-- Top starburst flourish -->
+      <svg class="ornament" viewBox="0 0 200 24" fill="none" stroke="currentColor" stroke-width="1">
+        <line x1="8" y1="12" x2="84" y2="12" stroke-opacity="0.7" />
+        <line x1="116" y1="12" x2="192" y2="12" stroke-opacity="0.7" />
+        <path d="M100 2v20M90 12h20M93 5l14 14M107 5L93 19" stroke-width="1.2" />
+        <circle cx="88" cy="12" r="1.4" fill="currentColor" />
+        <circle cx="112" cy="12" r="1.4" fill="currentColor" />
+      </svg>
+
+      <h1 class="headline">Happy<br />New Year</h1>
+      <div class="year">2027</div>
+
+      <!-- Bottom scroll flourish with heart -->
+      <svg class="ornament bottom" viewBox="0 0 220 28" fill="none" stroke="currentColor" stroke-width="1.15">
+        <path d="M14 10 C42 10, 68 18, 94 12 C98 11, 102 10, 110 18 C118 10, 122 11, 126 12 C152 18, 178 10, 206 10" stroke-linecap="round" />
+        <path d="M110 11 C106 5, 100 8, 104 14 L110 20 L116 14 C120 8, 114 5, 110 11 Z" fill="currentColor" fill-opacity="0.85" stroke="none" />
+        <circle cx="12" cy="10" r="1.8" fill="currentColor" />
+        <circle cx="208" cy="10" r="1.8" fill="currentColor" />
+      </svg>
+
+      <div class="message-wrap">
+        <span class="side-star">&#10022;</span>
+        <p class="message">
+          May 2027 bring you quiet peace, bold adventures, and moments that make you pause and smile. Here’s to deeper laughter, kinder days, and everything you’ve been hoping for.
+        </p>
+        <span class="side-star">&#10022;</span>
+      </div>
+
+      <div class="countdown-title">
+        Until we pop confetti again
+      </div>
+      <div class="countdown">
+        <div class="time-block"><span class="num" id="d">000</span><span class="lbl">days</span></div>
+        <div class="time-block"><span class="num" id="h">00</span><span class="lbl">hours</span></div>
+        <div class="time-block"><span class="num" id="m">00</span><span class="lbl">mins</span></div>
+        <div class="time-block"><span class="num" id="s">00</span><span class="lbl">secs</span></div>
+        <div class="time-block"><span class="num" id="ms">000</span><span class="lbl">ms</span></div>
+      </div>
+    </section>
+
+    <div class="bottom-bar">
+      <div class="hint">Tap anywhere for a bigger burst</div>
+      <div class="themes" aria-label="Theme selector">
+        <button class="swatch" data-set="black" aria-label="Midnight theme"></button>
+        <button class="swatch" data-set="dawn" aria-label="Dawn theme"></button>
+        <button class="swatch active" data-set="navy" aria-label="Royal Navy theme"></button>
+        <button class="swatch" data-set="rose" aria-label="Rose theme"></button>
+        <button class="swatch" data-set="emerald" aria-label="Emerald theme"></button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const palettes = {
+      black: ['#ff5e7e', '#ffd166', '#4cc9f0', '#b57cff', '#72efdd', '#ff9f43', '#fff3c4'],
+      dawn: ['#e0566b', '#ff8c42', '#7b4bb7', '#2ec4b6', '#f2b705', '#c83e63'],
+      navy: ['#ffd166', '#ff5e99', '#4de8ff', '#a8ff78', '#c77dff', '#ff9f43', '#fff6d6'],
+      rose: ['#d6336c', '#9c36b5', '#f76707', '#0ca678', '#3b5bdb', '#ff6b9d'],
+      emerald: ['#ffd166', '#ff6b8b', '#56f0c8', '#74c0fc', '#f783ac', '#ffe066', '#fff8dc']
+    };
+
+    let currentTheme = 'navy';
+    document.querySelectorAll('.swatch').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTheme = btn.dataset.set;
+        document.body.setAttribute('data-theme', currentTheme);
+      });
+    });
+
+    // Live countdown to January 1, 2028 + live Roman clock hands
+    const target = new Date('2028-01-01T00:00:00').getTime();
+    const dEl = document.getElementById('d');
+    const hEl = document.getElementById('h');
+    const mEl = document.getElementById('m');
+    const sEl = document.getElementById('s');
+    const msEl = document.getElementById('ms');
+    const hourHand = document.getElementById('clock-hour');
+    const minHand = document.getElementById('clock-min');
+
+    function updateClocks() {
+      const now = new Date();
+      const diff = Math.max(0, target - now.getTime());
+      dEl.textContent = String(Math.floor(diff / 86400000));
+      hEl.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      mEl.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      sEl.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      msEl.textContent = String(Math.floor(diff % 1000)).padStart(3, '0');
+
+      const mins = now.getMinutes() + now.getSeconds() / 60;
+      const hrs = (now.getHours() % 12) + mins / 60;
+      hourHand.setAttribute('transform', `rotate(${hrs * 30} 80 80)`);
+      minHand.setAttribute('transform', `rotate(${mins * 6} 80 80)`);
+
+      requestAnimationFrame(updateClocks);
+    }
+    updateClocks();
+
+    // Twinkling stars, gold bokeh dust, and multi-colored fireworks
+    const canvas = document.getElementById('fw');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let stars = [];
+
+    function initStars() {
+      stars = [];
+      const count = 52;
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 0.7 + Math.random() * 1.9,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.015 + Math.random() * 0.025,
+          isBokeh: Math.random() < 0.25
+        });
+      }
+    }
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initStars();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function spawnFirework(x, y, mild = false) {
+      const colors = palettes[currentTheme] || palettes.navy;
+      const shuffled = [...colors].sort(() => Math.random() - 0.5);
+      const burstColors = shuffled.slice(0, mild ? 2 : 3);
+      const count = mild ? 26 : 54;
+      const maxSpeed = mild ? 2.6 : 4.4;
+      const startAlpha = mild ? 0.65 : 1;
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+        const speed = (mild ? 0.8 : 1.6) + Math.random() * maxSpeed;
+        const color = burstColors[Math.floor(Math.random() * burstColors.length)];
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: startAlpha,
+          decay: mild ? (0.008 + Math.random() * 0.008) : (0.012 + Math.random() * 0.015),
+          size: mild ? (1.1 + Math.random() * 1.5) : (1.6 + Math.random() * 2.4),
+          color
+        });
+      }
+    }
+
+    function launchAmbient() {
+      const x = window.innerWidth * (0.14 + Math.random() * 0.72);
+      const y = window.innerHeight * (0.14 + Math.random() * 0.42);
+      spawnFirework(x, y, true);
+    }
+
+    launchAmbient();
+    setInterval(launchAmbient, 2100);
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Draw twinkling starfield & subtle gold bokeh
+      const isLight = currentTheme === 'dawn' || currentTheme === 'rose';
+      const starColor = isLight ? '156, 86, 61' : '248, 224, 150';
+      for (const s of stars) {
+        s.phase += s.speed;
+        const alpha = 0.2 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.fillStyle = `rgba(${starColor}, ${s.isBokeh ? alpha * 0.25 : alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.isBokeh ? s.r * 3.2 : s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw fireworks
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.03;
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    document.getElementById('stage').addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.swatch')) return;
+      spawnFirework(e.clientX, e.clientY, false);
+    });
+  </script>
+</body>
+</html>
