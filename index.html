@@ -1,22 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-  
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Happy New Year 2027</title>
-
-  <!-- Open Graph Tags for WhatsApp -->
-  <meta property="og:title" content="🎉 Happy New Year 2027 🎉" />
-  <meta property="og:description" content="May 2027 bring you quiet peace, bold adventures, and moments that make you pause and smile. Here's to deeper laughter, kinder days, and everything you've been hoping for." />
-  <meta property="og:image" content="https://roymdocs.github.io/greetings/newyear.jpg" />
-  <meta property="og:image:type" content="image/jpg" />
-  <meta property="og:image:width" content="600" />
-  <meta property="og:image:height" content="400" />
-  <meta property="og:url" content="https://roymdocs.github.io/greetings/" />
-  <meta property="og:type" content="website" />
-
-  
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
@@ -511,6 +498,8 @@
       </g>
       <line id="clock-hour" x1="80" y1="80" x2="80" y2="48" stroke="var(--gold-solid)" stroke-width="2.4" stroke-linecap="round" />
       <line id="clock-min" x1="80" y1="80" x2="80" y2="34" stroke="var(--gold-solid)" stroke-width="1.6" stroke-linecap="round" />
+      <line id="clock-sec" x1="80" y1="86" x2="80" y2="27" stroke="#ff8c1a" stroke-width="1.8" stroke-linecap="round" />
+ 
       <circle cx="80" cy="80" r="3.5" fill="var(--gold-solid)" />
     </svg>
 
@@ -596,6 +585,7 @@
     const msEl = document.getElementById('ms');
     const hourHand = document.getElementById('clock-hour');
     const minHand = document.getElementById('clock-min');
+    const secHand = document.getElementById('clock-sec');
 
     function updateClocks() {
       const now = new Date();
@@ -606,10 +596,12 @@
       sEl.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
       msEl.textContent = String(Math.floor(diff % 1000)).padStart(3, '0');
 
-      const mins = now.getMinutes() + now.getSeconds() / 60;
+      const secs = now.getSeconds() + now.getMilliseconds() / 1000;
+      const mins = now.getMinutes() + secs / 60;
       const hrs = (now.getHours() % 12) + mins / 60;
       hourHand.setAttribute('transform', `rotate(${hrs * 30} 80 80)`);
       minHand.setAttribute('transform', `rotate(${mins * 6} 80 80)`);
+      secHand.setAttribute('transform', `rotate(${secs * 6} 80 80)`);
 
       requestAnimationFrame(updateClocks);
     }
@@ -722,3 +714,4 @@
   </script>
 </body>
 </html>
+ 
